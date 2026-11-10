@@ -31,6 +31,7 @@ booking link. It doesn't book hotels, and it isn't for a search from one airport
 | Tool | What it does |
 |---|---|
 | `find_trips` | Finds round or one-way trips from a home town to a destination (airport, city, country, region or "anywhere"), ranked by price, travel time or a balance. Read-only. |
+| `find_group_trips` | Finds trips for a group leaving from different home towns to meet in one place on the same dates: each person's own door-to-door trip, the group's total, the longest journey and the dates that work for everyone. Read-only. |
 | `price_calendar` | Shows the cheapest month to go from a home town, per airport within reach, from the fares Doorfarer has seen. Instant, read-only. |
 | `trip_details` | Lays out one trip from `find_trips` step by step, door to door, with local times, the booking link and a calendar file (.ics). Read-only. |
 | `send_feedback` | Sends a short note to the maintainers when an answer looked wrong. |

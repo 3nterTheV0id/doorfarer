@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doorfarer"
+version = "0.1.0"
+description = "Official Python client for Doorfarer: door-to-door trip search (flight plus the train or bus to every airport in reach)."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [{name = "Christopher Bauer"}]
+keywords = ["doorfarer", "travel", "flights", "trip", "mcp", "door-to-door", "airport", "train", "bus"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: WWW/HTTP",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://doorfarer.com"
+Documentation = "https://doorfarer.com/docs/mcp"
+Source = "https://github.com/3nterTheV0id/doorfarer"
+Issues = "https://github.com/3nterTheV0id/doorfarer/issues"
+
+[project.scripts]
+doorfarer = "doorfarer.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+doorfarer = ["py.typed"]

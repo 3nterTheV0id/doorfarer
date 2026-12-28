@@ -1,0 +1,58 @@
+{
+  "name": "doorfarer",
+  "version": "0.1.0",
+  "description": "Official JavaScript/TypeScript client for Doorfarer: door-to-door trip search (flight plus the train or bus to every airport in reach).",
+  "keywords": [
+    "doorfarer",
+    "travel",
+    "flights",
+    "trip",
+    "mcp",
+    "door-to-door",
+    "airport",
+    "train",
+    "bus"
+  ],
+  "homepage": "https://doorfarer.com/docs/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/3nterTheV0id/doorfarer.git",
+    "directory": "clients/js"
+  },
+  "bugs": {
+    "url": "https://github.com/3nterTheV0id/doorfarer/issues"
+  },
+  "license": "MIT",
+  "author": "Christopher Bauer",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "doorfarer": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/client.test.mjs",
+    "test:live": "npm run build && DOORFARER_LIVE=1 node --test test/live.test.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^20.0.0"
+  }
+}

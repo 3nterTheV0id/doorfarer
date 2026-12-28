@@ -14,7 +14,7 @@ https://doorfarer.com/mcp
 
 Transport: streamable HTTP. Authentication: none. Website: https://doorfarer.com
 
-This repository holds the documentation and the registry manifest only. The service itself is hosted at doorfarer.com.
+This repository holds the documentation, the registry manifest and the official client libraries (`clients/`). The service itself is hosted at doorfarer.com.
 
 ## Try it
 
@@ -100,6 +100,25 @@ Others:
 - **JetBrains AI Assistant**: Settings → Tools → AI Assistant → Model Context Protocol, add `{"url": "https://doorfarer.com/mcp"}`.
 - **Anything else that supports remote MCP servers**: use the address above.
 
+## Client libraries (Python, JavaScript)
+
+For scripts and apps that don't speak MCP, the official clients wrap the same server with plain methods. No API key.
+
+```bash
+pip install doorfarer     # Python 3.8+, standard library only: clients/python
+npm install doorfarer     # Node 18+, zero dependencies, types included: clients/js
+```
+
+```python
+from doorfarer import Client
+client = Client()
+trips = client.find_trips("Leeds", ["DUB"], depart_from="2027-02-26", depart_to="2027-02-28")
+print(client.trip_details(trips["rows"][0]["id"]).text)
+```
+
+Both come with a CLI: `doorfarer find --from Leeds --to DUB --date 2027-02-26`. There is no separate REST API; the
+raw JSON-RPC protocol is documented at https://doorfarer.com/docs/mcp.
+
 ## Prices, links and privacy
 
 - Prices come from recent airline-fare searches on Aviasales, so they can change. The booking link opens a live search
@@ -115,5 +134,5 @@ Others:
 
 ## License
 
-The documentation and configuration in this repository are MIT licensed (see `LICENSE`). The Doorfarer name and
+The documentation and configuration in this repository are MIT licensed (see `LICENSE`); the client libraries in `clients/` are MIT licensed too (see their own `LICENSE` files). The Doorfarer name and
 logo are not covered by that license, and the Doorfarer service is not open source.

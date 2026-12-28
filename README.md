@@ -6,6 +6,8 @@
 airport within reach of your home, adds the train, bus or drive to each, and finds the trip that's really cheapest or
 fastest, door to door. A public MCP server: free, no account, nothing to install.
 
+[![Doorfarer demo](https://img.youtube.com/vi/e32F4IijMpQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=e32F4IijMpQ)
+
 ```
 https://doorfarer.com/mcp
 ```

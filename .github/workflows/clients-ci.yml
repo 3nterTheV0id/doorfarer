@@ -17,11 +17,16 @@ permissions:
 
 jobs:
   python:
-    runs-on: ubuntu-latest
+    # Python 3.8 is no longer available on ubuntu-latest (26.04); 22.04 still ships it.
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.8", "3.13"]
+        include:
+          - os: ubuntu-22.04
+            python-version: "3.8"
+          - os: ubuntu-latest
+            python-version: "3.13"
     defaults:
       run:
         working-directory: clients/python
